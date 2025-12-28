@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cyfn5uglly7af"]
+
+[ext_resource type="Script" uid="uid://b6fsaqeiqiq5y" path="res://scripts/enemy_projectile.gd" id="1_e8ik0"]
+[ext_resource type="Texture2D" uid="uid://csgf2fk4g7lfk" path="res://assets/sprites/10-101420_blue-slime-pixel-art-hd-png-download-removebg-preview.png" id="1_lofwd"]
+[ext_resource type="AudioStream" uid="uid://b3rim4agdgb7j" path="res://assets/sounds/slime-impact-352473.wav" id="3_j7vux"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lofwd"]
+radius = 5.0990195
+
+[node name="EnemyProjectile" type="Area2D" groups=["enemy_projectile"]]
+collision_layer = 512
+collision_mask = 353
+script = ExtResource("1_e8ik0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -9)
+shape = SubResource("CircleShape2D_lofwd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.9999995, -9)
+scale = Vector2(0.016856398, 0.020308927)
+texture = ExtResource("1_lofwd")
+
+[node name="ProjectileSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_j7vux")
+volume_db = -10.0
+pitch_scale = 1.25
+attenuation = 1e-05
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,270 @@
+[gd_scene load_steps=30 format=3 uid="uid://b3hjlgmu1lcvb"]
+
+[ext_resource type="Script" uid="uid://bhqlgaeisqull" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bugr7feppkqys" path="res://assets/sprites/ExamplePlayerSprite.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://rxgvblm7iji" path="res://assets/sprites/PlayerSprite02.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://d0w8j77uesyub" path="res://assets/sprites/ok ok.png" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://cynqqr7x50hy6" path="res://scripts/Hitbox.gd" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://dqtdtr54qvhc7" path="res://assets/sounds/SwordSwoosh.wav" id="5_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://lnhnuqqh383w" path="res://assets/sounds/pistol-shot-233473.wav" id="5_tuyoq"]
+[ext_resource type="Script" uid="uid://cam6wsj5rswyg" path="res://scripts/Hurtbox.gd" id="8_smehm"]
+[ext_resource type="Script" uid="uid://mgfvdxt0h0te" path="res://scripts/health_bar.gd" id="9_ur7pv"]
+[ext_resource type="Script" uid="uid://tu6x0y8if8b5" path="res://scripts/reflect_area.gd" id="10_y4r1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(704, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(768, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(832, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("2_g2els")
+region = Rect2(560, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("2_g2els")
+region = Rect2(600, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("2_g2els")
+region = Rect2(640, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("2_g2els")
+region = Rect2(680, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("2_g2els")
+region = Rect2(640, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("2_g2els")
+region = Rect2(680, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("2_g2els")
+region = Rect2(720, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("2_g2els")
+region = Rect2(760, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("2_g2els")
+region = Rect2(800, 0, 40, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d2wvv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
+radius = 6.0
+height = 24.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dqkch"]
+radius = 4.0
+height = 32.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 6.0
+height = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ur7pv"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4r1p"]
+bg_color = Color(0.21609116, 0.70022, 0.46789598, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y4r1p"]
+radius = 7.0
+height = 32.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+z_index = 5
+position = Vector2(-52, -43)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2.000001, 6)
+scale = Vector2(0.9375, 0.58593756)
+sprite_frames = SubResource("SpriteFrames_d2wvv")
+animation = &"run"
+frame_progress = 0.3265805
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 7)
+shape = SubResource("CapsuleShape2D_qhqgy")
+
+[node name="MeleeHitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 64
+monitoring = false
+script = ExtResource("4_fjrip")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox"]
+position = Vector2(11, 4)
+shape = SubResource("CapsuleShape2D_dqkch")
+disabled = true
+
+[node name="RangedCooldown" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[node name="DamageCooldown" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="BlinkTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Gun" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Gun"]
+scale = Vector2(0.27708337, 0.29500005)
+texture = ExtResource("4_dqkch")
+centered = false
+
+[node name="Muzzle" type="Marker2D" parent="Gun"]
+position = Vector2(-3, 7)
+
+[node name="GunSFX" type="AudioStreamPlayer2D" parent="Gun"]
+stream = ExtResource("5_tuyoq")
+volume_db = -4.0
+
+[node name="GunHideTimer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[node name="SwordSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_qlg0r")
+volume_db = -6.0
+
+[node name="HurtBox" type="Area2D" parent="." groups=["PlayerHurtBox"]]
+collision_layer = 32
+collision_mask = 528
+script = ExtResource("8_smehm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, 6)
+shape = SubResource("CapsuleShape2D_tuyoq")
+debug_color = Color(0.91388077, 0.28377813, 0.18324134, 0.41960785)
+
+[node name="attack_window_timer" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
+[node name="HealthBar" type="Node2D" parent="."]
+position = Vector2(0, -50)
+script = ExtResource("9_ur7pv")
+
+[node name="ProgressBar" type="ProgressBar" parent="HealthBar"]
+offset_left = -14.0
+offset_top = 27.0
+offset_right = 14.0
+offset_bottom = 31.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ur7pv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_y4r1p")
+value = 100.0
+rounded = true
+show_percentage = false
+
+[node name="HealthBarTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="ReflectArea" type="Area2D" parent="."]
+collision_layer = 256
+collision_mask = 512
+script = ExtResource("10_y4r1p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReflectArea"]
+position = Vector2(14, 4)
+shape = SubResource("CapsuleShape2D_y4r1p")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="MeleeHitbox" to="." method="_on_melee_hitbox_area_entered"]
+[connection signal="body_entered" from="MeleeHitbox" to="." method="_on_melee_hitbox_body_entered"]
+[connection signal="timeout" from="GunHideTimer" to="." method="_on_gun_hide_timer_timeout"]
+[connection signal="timeout" from="attack_window_timer" to="." method="_on_attack_window_timer_timeout"]
+[connection signal="timeout" from="HealthBarTimer" to="." method="_on_health_bar_timer_timeout"]
+[connection signal="area_entered" from="ReflectArea" to="." method="_on_reflect_area_area_entered"]
